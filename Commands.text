@@ -1,0 +1,55 @@
+***TRUNCATE TABLE Votes;TRUNCATE TABLE Candidates;TRUNCATE TABLE Voters;TRUNCATE TABLE Parties;TRUNCATE TABLE Constituencies; ***
+
+*** SELECT 
+    c.candidate_id,
+    p.party_name,
+    COUNT(v.vote_id) AS total_votes
+FROM Candidates c
+JOIN Parties p ON c.party_id = p.party_id
+LEFT JOIN Votes v ON c.candidate_id = v.vote_candidate_id
+GROUP BY c.candidate_id, p.party_name
+ORDER BY total_votes DESC; ***
+
+mysql -u root -p
+USE voting_db;
+SHOW TABLES;
+
+SELECT c.candidate_id, p.party_name, COUNT(v.vote_id) AS total_votes
+FROM Candidates c
+JOIN Parties p ON c.party_id = p.party_id
+LEFT JOIN Votes v ON c.candidate_id = v.candidate_id
+GROUP BY c.candidate_id, p.party_name
+ORDER BY total_votes DESC;
+
+Voters:
+SELECT * FROM Voters;
+Candidates:
+SELECT * FROM Candidates;
+Parties:
+SELECT * FROM Parties;
+Votes:
+SELECT * FROM Votes;
+
+
+DELETE FROM Voters WHERE voter_id='V001';
+
+Candidate delete
+DELETE FROM Candidates WHERE candidate_id='CA001';
+
+Vote delete
+DELETE FROM Votes WHERE vote_id='VT001';
+
+Votes delete (Reset election)
+DELETE FROM Votes;
+
+ Voter reset (voted_status = N)
+UPDATE Voters SET voted_status='N';
+clear
+TRUNCATE TABLE Votes;
+
+
+SELECT * FROM table_name;
+
+Bonus (সব reset একসাথে)
+DELETE FROM Votes;UPDATE Voters SET voted_status='N';
+

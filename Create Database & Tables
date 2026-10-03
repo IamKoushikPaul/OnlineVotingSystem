@@ -1,0 +1,42 @@
+CREATE DATABASE voting_db;
+USE voting_db;
+
+CREATE TABLE Constituencies (
+    constituency_id INT PRIMARY KEY,
+    constituency_name VARCHAR(100),
+    district VARCHAR(100)
+);
+
+CREATE TABLE Parties (
+    party_id INT PRIMARY KEY,
+    party_name VARCHAR(100),
+    party_symbol VARCHAR(50)
+);
+
+CREATE TABLE Voters (
+    voter_id INT PRIMARY KEY,
+    nid VARCHAR(20),
+    voter_name VARCHAR(100),
+    age INT,
+    constituency_id INT,
+    voted_status CHAR(1),
+    FOREIGN KEY (constituency_id) REFERENCES Constituencies(constituency_id)
+);
+
+CREATE TABLE Candidates (
+    candidate_id INT PRIMARY KEY,
+    voter_id INT,
+    party_id INT,
+    constituency_id INT,
+    FOREIGN KEY (voter_id) REFERENCES Voters(voter_id),
+    FOREIGN KEY (party_id) REFERENCES Parties(party_id),
+    FOREIGN KEY (constituency_id) REFERENCES Constituencies(constituency_id)
+);
+
+CREATE TABLE Votes (
+    vote_id INT PRIMARY KEY,
+    vote_candidate_id INT,
+    vote_constituency_id INT,
+    FOREIGN KEY (vote_candidate_id) REFERENCES Candidates(candidate_id),
+    FOREIGN KEY (vote_constituency_id) REFERENCES Constituencies(constituency_id)
+);
