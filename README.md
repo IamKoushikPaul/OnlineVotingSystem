@@ -68,7 +68,7 @@ The Online Voting System is designed to provide a digital approach to managing v
 
 CSE Student | Northern University of Bangladesh
 
-[GitHub Profile](https://github.com/KoushikPaul)
+[GitHub Profile](https://github.com/IamKoushikPaul)
 [GitHub Profile](https://github.com/mustasimfuad2317)
 
 ---
